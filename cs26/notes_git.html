@@ -7,7 +7,15 @@
 	<meta charset="utf-8">
 	<link href="style.css" rel="stylesheet">
 
-		<link href="data/prism/prism.css" rel="stylesheet">
+	<!--- mathjax latex in html --> 
+	<link href="data/prism/prism.css" rel="stylesheet"> 
+	<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"> </script>
+	 <!-- mathjax end ---->
+
+
+
+
+
 
 	<title> 
 		
@@ -15,12 +23,6 @@ Git
  
 	</title> 
 	<link rel="icon" href="data/favicon.ico" type="image/x-icon">
-
-	<!--- mathjax latex in html---->
-<script type="text/javascript" id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
-</script>
-	<!--- mathjax end ---->
 
 	</head>
 	<body>
@@ -227,5 +229,15 @@ Git
 		</script>
 
 		<script src="/python23/data/prism/prism.js"></script>
+
+		<!--  Язык создания диаграмм лучше скачать, пока не продали злодеям -->
+		<script type="module"> 
+			import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs'; 
+			mermaid.initialize({ startOnLoad: true }); 
+		</script>
+
+
+
+
 	</body>
 </html>
