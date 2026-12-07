@@ -1,0 +1,218 @@
+<!doctype html>
+<html>
+	<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> 
+	<!-- Bootstrap CSS --> 
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous"> 
+	<meta charset="utf-8">
+	<link href="style.css" rel="stylesheet">
+
+	<!--- mathjax latex in html --> 
+	<link href="data/prism/prism.css" rel="stylesheet"> 
+	<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"> </script>
+	 <!-- mathjax end ---->
+
+
+
+
+
+
+	<title> 
+		
+C
+ 
+	</title> 
+	<link rel="icon" href="data/favicon.ico" type="image/x-icon">
+
+	</head>
+	<body>
+		<div id=flex>
+			<nav>
+				<ul>
+					<li><a style="font-syze: 3em; font-weight: bold;" href="../index.html">Начало</a></li>
+					<li><a href="read.html">Литература</a></li>
+				</ul>
+					<hr>
+					
+
+				<ol>
+					<li><a href="week00.html">Неделя 0</a></li>
+					<li><a href="cs50_dev.html">cs50.dev</a></li>
+					<li><a href="git.html">git, html, css, JavaScript</a></li>
+					<li><a href="c.html">C</a></li>
+
+					<!--
+					<li><a href="dl_introduction.html">Введение в ИИ</a></li>
+					<li><a href="dnn_training.html">Обучение DNN</a></li>
+					<li><a href="keras.html">Keras</a></li>
+					<li><a href="comp_vision.html">DL для машинного зрения</a></li>
+					<li><a href="cnn.html">Сверточные сети</a></li>
+					<li><a href="bag_words.html">Мешок слов</a></li>
+					<li><a href="word_embeddings">Встраивание слов</a></li>
+					<li><a href="transformers.html">Трансформеры</a></li>
+					<li><a href="scope.html">Scope</a></li>
+					<li><a href="references.html">Ссылки</a></li>
+					<li><a href="pointers.html">Указатели</a></li>
+					<li><a href="polymorphism.html">Полиморфизм</a></li>
+					<li><a href="/psets/matrix.html">Matrix</a></li>
+					<li><a href="calc.html">Маленький проект</a></li>
+					<li><a href="templates.html">Шаблоны</a></li>
+					<li><a href="workflow.html">workflow</a></li>
+					<li><a href="concepts.html">Concepts</a></li>
+					<li><a href="fltk.html">fltk</a></li>
+					-->
+				</ol>
+			</nav>
+			<main>
+				<div class="container-sm">
+				
+<header> 
+	<h1>C</h1>
+	<ul>
+		<li><a href="#welcome">Добро пржаловать!</a></li>
+		<li><a href="#source_code">Иходный код</a></li>
+		<li><a href="#vsc">Visual Studio Code for CS50</a></li>
+		<li><a href="#hello_world">Привет, мир</a></li>
+
+	</ul>
+</header> 
+<main>
+	<h2 id="welcome">Добро пожаловать!</h2>
+	<ul>
+		<li> На прошлом занятии мы познакомились со Scratch — визуальным языком программирования.</li>
+		<li> Изучение основ информатики может быть непростой задачей — порой кажется, что на вас 
+			обрушивается слишком много информации сразу. Но помните: самое главное — это тот прогресс, 
+			которого вы добьетесь в ближайшие недели и месяцы благодаря своему усердному труду и обучению на этом курсе.</li> 
+		<li> Более того, все ключевые концепции программирования, представленные в Scratch, пригодятся вам при освоении любого 
+			другого языка программирования. Функции, условные конструкции, циклы и переменные, 
+			с которыми вы столкнулись в Scratch, — это фундаментальные строительные блоки, 
+			присутствующие в любом языке программирования.</li>
+	</ul>
+	<h2 id="source_code">Исходный код</h2>
+	<ul>
+		<li> Напомним, что компьютеры понимают только двоичный код. В то время как люди пишут исходный 
+			код — понятный человеку набор инструкций для компьютера, — сами машины воспринимают лишь то, 
+			что мы называем машинным кодом. Этот машинный код представляет собой последовательность 
+			нулей и единиц, которая приводит к выполнению нужного действия.
+		</li>
+		<li> Оказывается, исходный код можно преобразовать в машинный с помощью специальной 
+			программы — компилятора. Сегодня мы познакомим вас с компилятором, который позволит вам 
+			преобразовывать исходный код, написанный на языке программирования C, в машинный код.  
+			<pre class="mermaid"> 
+			flowchart LR 
+			in["исходный код"] --&gt; box["компилятор"] 
+			box --&gt; out["машинный код"]
+			</pre>
+		</li>
+		<li>Сегодня, помимо обучения программированию, вы научитесь писать хороший код.
+		</li>
+		
+	</ul>
+
+	<h2 id="vsc">Visual Studio Code for CS50</h2>
+	<ul>
+		<li>В качестве текстового редактора в этом курсе используется Visual Studio Code 
+			(сокращенно VS Code) — среда, доступная по адресу cs50.dev.
+		</li>
+		<li> Одна из главных причин выбора VS Code заключается в том, что в нем уже предустановлено всё программное 
+			обеспечение, необходимое для прохождения курса. Сам курс и приведенные в нем инструкции разработаны 
+			с расчетом на использование именно этого редактора.
+		</li>
+		<li>
+			Самостоятельная установка всего необходимого софта на свой компьютер — процесс трудоемкий и хлопотный. 
+			Поэтому для выполнения заданий в рамках этого курса настоятельно рекомендуется использовать VS Code.  
+		</li>
+
+		<li>			Открыть VS Code можно по ссылке <a href="https://cs50.dev">cs50.dev</a>.</li>
+		<li> Эту среду разработки (IDE) можно разделить на несколько функциональных областей:
+			<img src="data/vsc.png" class="img-fluid" alt="Responsive image"> 
+			Обратите внимание: в левой части находится файловый менеджер, где можно найти свои файлы. 
+			В центре расположена область — текстовый редактор, — в которой можно редактировать программу. 
+			И наконец, здесь есть интерфейс командной строки (CLI, или просто командная строка, либо окно терминала), 
+			с помощью которого можно отправлять команды компьютеру в облаке.
+		</li>
+		<li>В графическом интерфейсе пользователя (GUI) на панели слева вы также увидите различные инструменты и файловый менеджер.  </li> 
+		<li> Поскольку эта среда разработки (IDE) уже настроена и содержит всё необходимое программное обеспечение, 
+			вам следует использовать её для выполнения всех заданий в рамках данного курса.</li>
+	</ul>
+
+	<h2 id="hello_world">Привет, мир</h2>
+	<ul>
+		<li> Мы воспользуемся тремя командами, чтобы написать, скомпилировать и запустить нашу первую программу:
+			<pre>
+			<code class="language-sh">
+code hello.c
+make hello
+./hello
+			</code>
+			</pre> 
+			Первая команда, <code class="language-sh">code hello.c</code>, создает файл и позволяет нам ввести в него инструкции для программы. 
+			Вторая команда, <code class="language-sh">make hello</code>, компилирует файл на основе написанных нами на языке C инструкций и 
+			создает исполняемый файл с названием <code class="language-sh">hello</code>. Последняя команда, 
+			<code class="language-sh">./hello</code>, запускает программу <code class="language-sh">hello</code>.
+		</li>
+		<li> 
+			Мы можем создать вашу первую программу на языке C, введя команду <code class="language-sh">code hello.c</code> в окне терминала. 
+			Обратите внимание: мы намеренно написали всё имя файла строчными буквами и добавили расширение <code class="language-sh">.c</code>. 
+			Затем в открывшемся текстовом редакторе напишите следующий код:
+			<pre>
+			<code class="language-cpp">
+// Программа, которая приветствует мир
+#include&lt;stdio.h&gt;
+int main(void)
+{
+	printf("привет, мир\n");
+}
+			</code>
+			</pre> 
+			Обратите внимание, что каждый символ в приведенном выше коде имеет свое назначение. 
+			Если допустить ошибку при вводе, программа не запустится. <code>printf</code> — это функция, 
+			которая выводит строку текста. Заметьте, как расставлены кавычки и точка с запятой. Кроме того, 
+			обратите внимание, что сочетание <code>\n</code> создает новую строку после слов «привет, мир».
+		</li>
+		<li> Вернувшись в окно терминала, вы можете скомпилировать свой код, выполнив команду <code>make hello</code>. 
+			Обратите внимание: расширение <code>.c</code> указывать не нужно. <code>make</code> — это инструмент сборки, 
+			который скомпилирует файл <code>hello.c</code> и превратит его в программу под названием <code>hello</code>. 
+			Если при выполнении этой команды не возникло ошибок, можно продолжать. В противном случае еще раз проверьте 
+			свой код и убедитесь, что он в точности соответствует приведенному выше примеру.  
+		</li>
+		<li>
+			Теперь введите <code>./hello</code> — ваша программа запустится и выведет на экран «привет, мир».
+		</li>
+		<li>Теперь откройте проводник файлов в левой части экрана. Вы увидите, что там появились два файла: 
+			hello.c и hello. 
+			Файл hello.c содержит исходный код, понятный как человеку, так и компилятору. Файл hello — это исполняемый файл, 
+			содержащий машинный код, который компьютер может запустить напрямую.
+		</li>
+	</ul>
+
+
+</main>
+
+				</div>
+			</main>
+		</div>
+
+
+
+
+		<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous">
+		</script> 
+		<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+		</script> 
+		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous">
+		</script>
+
+		<script src="/python23/data/prism/prism.js"></script>
+
+		<!--  Язык создания диаграмм лучше скачать, пока не продали злодеям -->
+		<script type="module"> 
+			import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs'; 
+			mermaid.initialize({ startOnLoad: true }); 
+		</script>
+
+
+
+
+	</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+	<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> 
+	<!-- Bootstrap CSS --> 
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous"> 
+	<meta charset="utf-8">
+	<link href="style.css" rel="stylesheet">
+
+	<link href="/psets/data/prism/prism.css" rel="stylesheet">
+
+	<title> 
+		 
+	Привет, это я
+ 
+	</title> 
+	<link rel="icon" href="data/favicon.ico" type="image/x-icon">
+
+	<!--- mathjax latex in html---->
+<script type="text/javascript" id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+	<!--- mathjax end ---->
+
+	</head>
+	<body>
+		<div class="container-sm">
+			<!--	<div id=flex> -->
+			<!--
+			<nav>
+				<ul>
+					<li><a style="font-syze: 3em; font-weight: bold;" href="../index.html">Начало</a></li>
+					<li> <a href="discassion.html">Обсуждение</a></li>
+					<li><a href="error.html">Замечания</>
+					<hr>
+
+					<li><a href="code_cs50_io.html">Неделя 0</a> cs50.dev</li>
+					<li><a href="functions.html">Неделя 1</a> Переменные и функции</a></li>
+				</ul>
+			</nav>
+			-->
+			<main>
+				
+<h1>Привет, это я.</h1>
+<h2>Проблема, требующая решения</h2>
+<p>
+В файле с названием hello.c, расположенном в папке с названием me, напишите программу на языке C, которая запрашивает у пользователя его имя, 
+а затем приветствует его. Например, если пользователя зовут Ваня, программа должна вывести: привет, Ваня\n!
+</p>
+
+<details><summary>Подсказка</summary>
+	<ul>
+		<li>Напомним, что получить строку от пользователя можно с помощью функции `get_string`, которая объявлена ​​в файле `cs50.h`.</li>
+		<li>Напомним, что вывести строку можно с помощью функции printf, которая объявлена ​​в stdio.h.</li>
+		<li>Напомним, что строку можно отформатировать с помощью printf, используя %s.</li>
+</pre>
+</code>
+</details>
+
+
+<h2>Демонстрация</h2>
+<p>Вот демонстрация того, что должно произойти при компиляции и выполнении вашей программы.</p>
+<script src="https://asciinema.org/a/aqbLw8ksMgWqNSox.js" id="asciicast-aqbLw8ksMgWqNSox" async="true"
+	data-autoplay="true" data-loop="true" data-rows="10" data-cols="80">
+</script>
+
+
+<h2>С чего начать </h2>
+Зайдите на <a href="https://cs50.dev">cs50.dev</a>. 
+Выполните команду cd в окне терминала. Вы должны увидеть приглашение командной строки, похожее на приведенное ниже:
+<pre>
+<code>
+$
+</code>
+</pre>
+
+Далее выполните
+<pre>
+<code class="language-sh">mkdir me</code>
+</pre>
+чтобы создать папку me.
+Затем выполните 
+<pre>
+<code class="language-sh">cd me</code>
+</pre>
+чтобы перейти в каталог. Теперь в терминале должна отображаться командная строка <code>me/ $</code>. 
+Теперь вы можете выполнить команду
+<pre>
+<code class="language-sh">
+code hello.c
+</code>
+</pre>
+чтобы создать файл с именем hello.c, в котором вы напишите свой код.
+
+<h2>Как проверить</h2>
+<p>Скомпилируйте программу выполнив в терминале:
+<pre>
+<code class="language-sh">
+make hello 
+</code>
+</pre>
+Если вы не видите сообщения об ошибке, значит, компиляция прошла успешно! Вы можете убедиться в этом, используя
+<pre>
+<code class="language-sh">
+ls
+</code>
+</pre>
+В списке должны быть указаны не только hello.c исходный код, но и hello машинный код.
+
+После успешной компиляции кода вы можете запустить программу следующим образом:
+<pre>
+<code class="language-sh">
+./hello
+</code>
+</pre>
+
+<h2>Правильность</h2>
+ Выполните приведённую ниже команду, чтобы оценить корректность своего кода с помощью cs204 — программы для командной строки. 
+ <pre>
+ <code class="language-sh">
+ npx cs204 c/hello_its_me local
+ </code>
+ </pre>
+ <h2>Отправка на проверку</h2>
+Выполните в терминале приведённую ниже команду, чтобы отправить свою работу, и отвечайте на появляющиеся в процессе вопросы.
+<pre>
+ <code class="language-sh">
+ npx cs204 c/hello_its_me 
+ </code>
+ </pre>
+
+Заполните форму
+<a href="http://90.188.117.161:8080/character/pset/c/hello_its_me/c">форма отправки на проверку</a>
+<br>
+Свои оценки вы можете посмотреть на <a href="http://90.188.117.161:8080">http://90.188.117.161:8080</a>.
+<br>
+
+
+			</main>
+		</div>
+
+
+
+
+		<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous">
+		</script> 
+		<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+		</script> 
+		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous">
+		</script>
+
+		<script src="/psets/data/prism/prism.js"></script>
+	</body>
+</html>
