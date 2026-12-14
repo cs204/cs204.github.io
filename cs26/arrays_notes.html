@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+	<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> 
+	<!-- Bootstrap CSS --> 
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous"> 
+	<meta charset="utf-8">
+	<link href="style.css" rel="stylesheet">
+
+	<!--- mathjax latex in html --> 
+	<link href="data/prism/prism.css" rel="stylesheet"> 
+	<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"> </script>
+	 <!-- mathjax end ---->
+
+
+
+
+
+
+	<title> 
+		
+C
+ 
+	</title> 
+	<link rel="icon" href="data/favicon.ico" type="image/x-icon">
+
+	</head>
+	<body>
+		<div id=flex>
+			<nav>
+				<ul>
+					<li><a style="font-syze: 3em; font-weight: bold;" href="../index.html">Начало</a></li>
+					<li><a href="read.html">Литература</a></li>
+				</ul>
+					<hr>
+					
+
+				<ol>
+					<li><a href="week00.html">Неделя 0</a></li>
+					<li><a href="cs50_dev.html">cs50.dev</a></li>
+					<li><a href="git.html">git, html, css, JavaScript</a></li>
+					<li><a href="c.html">C</a></li>
+					<li><a href="arrays.html">Массивы</a></li>
+
+					<!--
+					<li><a href="dl_introduction.html">Введение в ИИ</a></li>
+					<li><a href="dnn_training.html">Обучение DNN</a></li>
+					<li><a href="keras.html">Keras</a></li>
+					<li><a href="comp_vision.html">DL для машинного зрения</a></li>
+					<li><a href="cnn.html">Сверточные сети</a></li>
+					<li><a href="bag_words.html">Мешок слов</a></li>
+					<li><a href="word_embeddings">Встраивание слов</a></li>
+					<li><a href="transformers.html">Трансформеры</a></li>
+					<li><a href="scope.html">Scope</a></li>
+					<li><a href="references.html">Ссылки</a></li>
+					<li><a href="pointers.html">Указатели</a></li>
+					<li><a href="polymorphism.html">Полиморфизм</a></li>
+					<li><a href="/psets/matrix.html">Matrix</a></li>
+					<li><a href="calc.html">Маленький проект</a></li>
+					<li><a href="templates.html">Шаблоны</a></li>
+					<li><a href="workflow.html">workflow</a></li>
+					<li><a href="concepts.html">Concepts</a></li>
+					<li><a href="fltk.html">fltk</a></li>
+					-->
+				</ol>
+			</nav>
+			<main>
+				<div class="container-sm">
+				
+<header> 
+	<h1>Массивы</h1>
+	<ul>
+		<li><a href="#welcome">Добро пожаловать</li>
+		<li><a href="#debugging">Отладка</a></li>
+	</ul>
+</header> 
+<main>
+	<h2 id="welcome">Добро пожаловать!</a></h2>
+	<ul>
+		<li> На прошлом занятии мы познакомились с языком программирования C — текстовым языком программирования.</li>
+		<li> На этой неделе мы более подробно рассмотрим дополнительные базовые элементы, которые помогут нам в 
+			изучении программирования «с нуля» — от самых основ.</li> 
+		<li> По сути, помимо изучения фундаментальных основ программирования, этот курс посвящен решению задач. 
+			Поэтому мы также уделим особое внимание тому, как подходить к решению задач в области компьютерных наук.  </li>
+		<li> К концу курса вы научитесь использовать эти базовые элементы для решения самых разных задач в сфере компьютерных наук.  </li>
+		<li> Многие из таких решений, предлагаемых компьютерными науками, мы зачастую воспринимаем как нечто само собой разумеющееся.  </li>
+	</ul>
+
+	<h2 id="debugggin">Отладка</h2>
+	<ul>
+		<li> В процессе программирования все будут совершать ошибки.</li>
+		<li> Отладка — это процесс обнаружения и устранения ошибок в вашем коде.</li>
+		<li> Один из методов отладки, который вы будете использовать в этом курсе, называется 
+			« отладка с помощью резиновой уточки ». Вы можете поговорить с неодушевленным предметом 
+			(или с самим собой), чтобы обдумать свой код и понять, почему он работает не так, как задумано. 
+			Когда у вас возникают проблемы с кодом, представьте, что вы разговариваете вслух, буквально, 
+			с резиновой уточкой, рассказывая ей о проблеме. Если вы не хотите разговаривать с маленькой пластиковой уточкой, 
+			вы можете поговорить с человеком рядом с вами!</li>
+		<li> В Гарварде создали CS50 Duck и CS50.ai как инструменты, которые помогут вам отлаживать код.</li> 
+		<li>Рассмотрим следующий код: 
+			<pre>
+			<code class="language-c">
+// Missing #include for stdio.h
+int main(void)
+{
+	printf("hello, world\n");
+}
+			</code>
+			</pre> 
+			Обратите внимание, что отсутствует <code>#include</code> директива для <code>stdio.h</code> этого файла. 
+			Этот заголовочный файл необходим для <code>printf</code> корректной работы функции. 
+			Без него компилятор не распознает <code>printf</code> функцию и выдаст ошибку.
+
+
+			<li>
+	</ul>
+	Далее смотрим на <a href="https://cs50.harvard.edu/x/notes/2/">https://cs50.harvard.edu/x/notes/2/</a>.
+
+
+
+</main>
+
+				</div>
+			</main>
+		</div>
+
+
+
+
+		<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n" crossorigin="anonymous">
+		</script> 
+		<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous">
+		</script> 
+		<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous">
+		</script>
+
+		<script src="/python23/data/prism/prism.js"></script>
+
+		<!--  Язык создания диаграмм лучше скачать, пока не продали злодеям -->
+		<script type="module"> 
+			import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@12/dist/mermaid.esm.min.mjs'; 
+			mermaid.initialize({ startOnLoad: true }); 
+		</script>
+
+
+
+
+	</body>
+</html>
